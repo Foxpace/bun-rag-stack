@@ -48,3 +48,7 @@ body::before {
     animation: none !important;
   }
 }
+
+@theme {
+  --color-avocado-600: oklch(0.53 0.12 118.34);
+}
