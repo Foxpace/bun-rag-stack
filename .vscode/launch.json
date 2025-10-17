@@ -1,0 +1,56 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "bun",
+      "request": "launch",
+      "name": "Run RAG Preprocessing",
+      "program": "${workspaceFolder}/rag-preprocessing/index.ts",
+      "cwd": "${workspaceFolder}/rag-preprocessing",
+      "stopOnEntry": false,
+      "watchMode": false
+    },
+    {
+      "type": "bun",
+      "request": "launch",
+      "name": "Run RAG Server (Dev)",
+      "program": "${workspaceFolder}/rag-server/src/index.tsx",
+      "cwd": "${workspaceFolder}/rag-server",
+      "stopOnEntry": false,
+      "watchMode": true,
+      "runtime": "bun",
+      "runtimeArgs": ["--hot"]
+    },
+    {
+      "type": "bun",
+      "request": "launch",
+      "name": "Debug RAG Preprocessing",
+      "program": "${workspaceFolder}/rag-preprocessing/index.ts",
+      "cwd": "${workspaceFolder}/rag-preprocessing",
+      "stopOnEntry": false,
+      "watchMode": false
+    },
+    {
+      "type": "bun",
+      "request": "launch",
+      "name": "Debug RAG Server (Dev)",
+      "program": "${workspaceFolder}/rag-server/src/index.tsx",
+      "cwd": "${workspaceFolder}/rag-server",
+      "stopOnEntry": false,
+      "watchMode": true,
+      "runtime": "bun",
+      "runtimeArgs": ["--hot"]
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Run All (Preprocessing + Server)",
+      "configurations": ["Run RAG Preprocessing", "Run RAG Server (Dev)"],
+      "presentation": {
+        "hidden": false,
+        "group": "",
+        "order": 1
+      }
+    }
+  ]
+}
