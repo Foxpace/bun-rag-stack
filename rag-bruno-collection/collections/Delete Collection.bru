@@ -1,0 +1,17 @@
+meta {
+  name: Delete Collection
+  type: http
+  seq: 7
+}
+
+delete {
+  url: {{local}}/api/collections
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "collectionName": "test-collection"
+  }
+}

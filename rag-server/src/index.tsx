@@ -1,11 +1,13 @@
 import { serve } from "bun";
 import index from "./index.html";
 import { documentRoutes } from "./backend/documents/routes";
+import { collectionRoutes } from "./backend/collections/routes";
 
 const server = serve({
   routes: {
     "/*": index,
-    "/document": documentRoutes,
+    "/api/document": documentRoutes,
+    "/api/collections": collectionRoutes,
   },
   development: process.env.NODE_ENV !== "production" && {
     hmr: true,

@@ -1,0 +1,17 @@
+meta {
+  name: Create Collection
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{local}}/api/collections
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "collectionName": "test-collection"
+  }
+}

@@ -13,3 +13,9 @@ export interface DocumentProcessRequest {
   overlap: number;
   chunkSize: number;
 }
+
+export interface Document {
+  id: string;
+  content: string;
+  metadata: Record<string, any>;
+}

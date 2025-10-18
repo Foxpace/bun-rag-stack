@@ -1,5 +1,7 @@
-import { processDocumentRequest } from "./processDocuments";
+import { DocumentProcessor } from "./document-processor";
+
+const processor = new DocumentProcessor();
 
 export const documentRoutes = {
-  POST: processDocumentRequest,
+  POST: processor.processDocumentRequest,
 };

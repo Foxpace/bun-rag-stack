@@ -1,0 +1,15 @@
+meta {
+  name: Get Collection
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{local}}/api/collections?collectionName=test-collection
+  body: none
+  auth: none
+}
+
+params:query {
+  collectionName: test-collection
+}
