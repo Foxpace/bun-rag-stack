@@ -1,0 +1,19 @@
+meta {
+  name: Query Documents
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{base_url}}/api/query
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "collection": "my_collection",
+    "queryTexts": ["thus spake zarathustra", "the oracle speaks"],
+    "nResults": 5
+  }
+}

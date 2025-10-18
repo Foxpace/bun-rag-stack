@@ -1,0 +1,44 @@
+meta {
+  name: Add Documents
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/document
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "collection": "test_collection",
+    "documents": [
+      "This is the first document. It contains some text about LangChain and RAG systems.",
+      "The second document talks about vector databases and embeddings. ChromaDB is a great choice for building RAG applications.",
+      "Finally, the third document discusses chunking strategies. Proper text splitting is crucial for effective retrieval."
+    ],
+    "filenames": [
+      "langchain_guide.md",
+      "chromadb_overview.md",
+      "chunking_strategies.md"
+    ],
+    "metadata": [
+      {
+        "source": "doc1",
+        "author": "user1"
+      },
+      {
+        "source": "doc2", 
+        "author": "user2"
+      },
+      {
+        "source": "doc3",
+        "author": "user1"
+      }
+    ],
+    "splitterType": "recursiveSplitter",
+    "chunkSize": 100,
+    "overlap": 20
+  }
+}

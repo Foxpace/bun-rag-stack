@@ -1,5 +1,5 @@
 import type { VectorDB } from "../vectorDB/types/vector-db";
-import type { CollectionRequest } from "./collection-handler-types";
+import { CollectionRequestSchema } from "./collection-handler-types";
 import {
   createSuccessResponse,
   createBadRequestResponse,
@@ -10,18 +10,21 @@ import {
 export class CollectionHandler {
   constructor(private vectorDB: VectorDB) {}
 
-  async handlePost(request: Request): Promise<Response> {
+  async createCollection(request: Request): Promise<Response> {
     try {
-      const body: CollectionRequest = await request.json();
-      if (
-        body.collectionName === undefined ||
-        typeof body.collectionName !== "string"
-      ) {
-        return createBadRequestResponse("Collection name is required");
+      const body = await request.json();
+      const validation = CollectionRequestSchema.safeParse(body);
+
+      if (!validation.success) {
+        return createBadRequestResponse(
+          validation.error.issues.map((e) => e.message).join(", ")
+        );
       }
 
-      const exists = await this.vectorDB.collectionExists(body.collectionName);
-      const collection = await this.vectorDB.addCollection(body.collectionName);
+      const { collectionName } = validation.data;
+
+      const exists = await this.vectorDB.collectionExists(collectionName);
+      const collection = await this.vectorDB.addCollection(collectionName);
       if (exists) {
         return createSuccessResponse(collection, 200);
       }
@@ -35,16 +38,12 @@ export class CollectionHandler {
     }
   }
 
-  async handleGet(request: Request): Promise<Response> {
+  async getCollection(request: Request): Promise<Response> {
     try {
       const url = new URL(request.url);
       const collectionName = url.searchParams.get("collectionName");
 
-      if (
-        collectionName === null ||
-        typeof collectionName !== "string" ||
-        collectionName.trim() === ""
-      ) {
+      if (!collectionName || collectionName.trim() === "") {
         return createBadRequestResponse("Collection name is required");
       }
 
@@ -63,17 +62,20 @@ export class CollectionHandler {
     }
   }
 
-  async handleDelete(request: Request): Promise<Response> {
+  async deleteCollection(request: Request): Promise<Response> {
     try {
-      const body: CollectionRequest = await request.json();
-      if (
-        body.collectionName === undefined ||
-        typeof body.collectionName !== "string"
-      ) {
-        return createBadRequestResponse("Collection name is required");
+      const body = await request.json();
+      const validation = CollectionRequestSchema.safeParse(body);
+
+      if (!validation.success) {
+        return createBadRequestResponse(
+          validation.error.issues.map((e) => e.message).join(", ")
+        );
       }
 
-      await this.vectorDB.deleteCollection(body.collectionName);
+      const { collectionName } = validation.data;
+
+      await this.vectorDB.deleteCollection(collectionName);
       return createSuccessResponse({ message: "Collection deleted" });
     } catch (error) {
       return createInternalErrorResponse(

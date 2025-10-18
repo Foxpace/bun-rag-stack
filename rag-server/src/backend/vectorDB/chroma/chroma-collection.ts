@@ -1,6 +1,10 @@
 import type { Collection } from "chromadb";
 import type { Document } from "@/backend/documents/document-types";
-import { VectorCollection } from "../types/vector-collection";
+import {
+  VectorCollection,
+  type QueryParams,
+  type QueryResults,
+} from "../types/vector-collection";
 
 export class ChromaCollection extends VectorCollection {
   private collection: Collection;
@@ -52,5 +56,35 @@ export class ChromaCollection extends VectorCollection {
     }
 
     return documentResults;
+  }
+
+  override async query(params: QueryParams): Promise<QueryResults | null> {
+    const { queryTexts, nResults = 10, where, whereDocument } = params;
+
+    const queryParams: any = {
+      queryTexts,
+      nResults,
+    };
+
+    if (where) {
+      queryParams.where = where;
+    }
+
+    if (whereDocument) {
+      queryParams.whereDocument = whereDocument;
+    }
+
+    const result = await this.collection.query(queryParams);
+
+    if (!result || result.ids.length === 0) {
+      return null;
+    }
+
+    return {
+      ids: result.ids,
+      documents: result.documents,
+      metadatas: result.metadatas,
+      distances: result.distances,
+    };
   }
 }

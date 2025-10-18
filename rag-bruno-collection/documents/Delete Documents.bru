@@ -1,0 +1,22 @@
+meta {
+  name: Delete Documents
+  type: http
+  seq: 2
+}
+
+delete {
+  url: {{baseUrl}}/api/document
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "collection": "test_collection",
+    "ids": [
+      "langchain_guide_chunk_0",
+      "langchain_guide_chunk_1",
+      "chromadb_overview_chunk_0"
+    ]
+  }
+}

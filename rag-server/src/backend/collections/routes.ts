@@ -1,13 +1,14 @@
-import { ChromaDB } from "../vectorDB/chroma/chroma-db";
-import { ChromaClient } from "chromadb";
 import { CollectionHandler } from "./collection-handler";
+import type { VectorDB } from "../vectorDB/types/vector-db";
 
-const client = new ChromaClient();
-const vectorDB = new ChromaDB(client);
-const collectionHandler = new CollectionHandler(vectorDB);
+export const createCollectionRoutes = (vectorDB: VectorDB) => {
+  const collectionHandler = new CollectionHandler(vectorDB);
 
-export const collectionRoutes = {
-  POST: (request: Request) => collectionHandler.handlePost(request),
-  GET: (request: Request) => collectionHandler.handleGet(request),
-  DELETE: (request: Request) => collectionHandler.handleDelete(request),
+  return {
+    "/api/collections": {
+      GET: collectionHandler.getCollection,
+      POST: collectionHandler.createCollection,
+      DELETE: collectionHandler.deleteCollection,
+    },
+  };
 };

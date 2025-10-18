@@ -1,7 +1,13 @@
 import { DocumentProcessor } from "./document-processor";
+import type { VectorDB } from "../vectorDB/types/vector-db";
 
-const processor = new DocumentProcessor();
+export const createDocumentRoutes = (vectorDB: VectorDB) => {
+  const processor = new DocumentProcessor(vectorDB);
 
-export const documentRoutes = {
-  POST: processor.processDocumentRequest,
+  return {
+    "/api/document": {
+      POST: processor.addDocumentsToCollection,
+      DELETE: processor.deleteDocumentsFromCollection,
+    },
+  };
 };

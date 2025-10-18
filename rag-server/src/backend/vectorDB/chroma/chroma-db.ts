@@ -2,6 +2,8 @@ import { ChromaClient } from "chromadb";
 import { VectorCollection } from "../types/vector-collection";
 import { VectorDB } from "../types/vector-db";
 import { ChromaCollection } from "./chroma-collection";
+import type { HeartbeatResponse } from "@/backend/client/client-handler-types";
+import { HeartbeatResponseSchema } from "@/backend/client/client-handler-types";
 
 export class ChromaDB extends VectorDB {
   constructor(private db: ChromaClient) {
@@ -30,5 +32,14 @@ export class ChromaDB extends VectorDB {
       return null;
     }
     return new ChromaCollection(collection);
+  }
+
+  override async heartbeat(): Promise<HeartbeatResponse> {
+    const heartbeat = await this.db.heartbeat();
+    return { heartbeat: heartbeat };
+  }
+
+  override reset(): Promise<void> {
+    return this.db.reset();
   }
 }
