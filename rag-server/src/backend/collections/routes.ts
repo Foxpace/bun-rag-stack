@@ -6,9 +6,9 @@ export const createCollectionRoutes = (vectorDB: VectorDB) => {
 
   return {
     "/api/collections": {
-      GET: collectionHandler.getCollection,
-      POST: collectionHandler.createCollection,
-      DELETE: collectionHandler.deleteCollection,
+      GET: collectionHandler.getCollection.bind(collectionHandler),
+      POST: collectionHandler.createCollection.bind(collectionHandler),
+      DELETE: collectionHandler.deleteCollection.bind(collectionHandler),
     },
   };
 };

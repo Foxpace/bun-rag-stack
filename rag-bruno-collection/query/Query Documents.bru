@@ -5,15 +5,15 @@ meta {
 }
 
 post {
-  url: {{base_url}}/api/query
+  url: {{local}}/api/query
   body: json
   auth: none
 }
 
 body:json {
   {
-    "collection": "my_collection",
-    "queryTexts": ["thus spake zarathustra", "the oracle speaks"],
-    "nResults": 5
+    "collection": "testing",
+    "queryTexts": ["langchain application"],
+    "nResults": 10
   }
 }

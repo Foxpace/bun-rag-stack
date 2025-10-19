@@ -5,14 +5,14 @@ meta {
 }
 
 post {
-  url: {{baseUrl}}/api/document
+  url: {{local}}/api/document
   body: json
   auth: none
 }
 
 body:json {
   {
-    "collection": "test_collection",
+    "collection": "testing",
     "documents": [
       "This is the first document. It contains some text about LangChain and RAG systems.",
       "The second document talks about vector databases and embeddings. ChromaDB is a great choice for building RAG applications.",

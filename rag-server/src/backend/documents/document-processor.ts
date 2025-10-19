@@ -1,3 +1,4 @@
+import crypto from "crypto";
 import type { VectorDB } from "../vectorDB/types/vector-db";
 import type { Document } from "./document-types";
 import {
@@ -16,6 +17,7 @@ export class DocumentProcessor {
   constructor(private vectorDB: VectorDB) {}
 
   async addDocumentsToCollection(request: Request): Promise<Response> {
+    console.log("[DocumentProcessor] Add documents request triggered");
     try {
       const body = await request.json();
       const validation = DocumentProcessRequestSchema.safeParse(body);
@@ -71,15 +73,15 @@ export class DocumentProcessor {
           .replace(/\.[^/.]+$/, "")
           .replace(/[^a-zA-Z0-9_-]/g, "_");
 
-        const chunks = await splitter.split(document);
+        const chunks = await splitter.split(document, filename);
         for (let chunkIndex = 0; chunkIndex < chunks.length; chunkIndex++) {
           const chunk = chunks[chunkIndex];
           if (!chunk) {
             continue;
           }
-
+          const uuid = crypto.randomUUID();
           processedDocuments.push({
-            id: `${safeFilename}_chunk_${chunkIndex}`,
+            id: `${safeFilename}_chunk_${chunkIndex}_${uuid.slice(0, 7)}`,
             content: chunk,
             metadata: {
               ...meta,
@@ -92,8 +94,26 @@ export class DocumentProcessor {
         }
       }
 
-      await collectionObj.addDocuments(processedDocuments);
+      // Add documents in batches of 100
+      const batchSize = 100;
+      console.log(
+        `[DocumentProcessor] Adding ${processedDocuments.length} chunks in batches of ${batchSize}`
+      );
+      for (let i = 0; i < processedDocuments.length; i += batchSize) {
+        const batch = processedDocuments.slice(i, i + batchSize);
+        await collectionObj.addDocuments(batch);
+        console.log(
+          `[DocumentProcessor] Added batch ${
+            Math.floor(i / batchSize) + 1
+          }/${Math.ceil(processedDocuments.length / batchSize)} (${
+            batch.length
+          } chunks)`
+        );
+      }
 
+      console.log(
+        `[DocumentProcessor] Successfully added ${processedDocuments.length} chunks from ${documents.length} documents`
+      );
       return createSuccessResponse(
         {
           message: "Documents processed and added successfully",
@@ -104,6 +124,7 @@ export class DocumentProcessor {
         201
       );
     } catch (error) {
+      console.error("[DocumentProcessor] Add documents failed:", error);
       return createInternalErrorResponse(
         "Failed to process documents",
         error instanceof Error ? error.message : "Unknown error"
@@ -112,6 +133,7 @@ export class DocumentProcessor {
   }
 
   async deleteDocumentsFromCollection(request: Request): Promise<Response> {
+    console.log("[DocumentProcessor] Delete documents request triggered");
     try {
       const body = await request.json();
       const validation = DocumentDeleteRequestSchema.safeParse(body);
@@ -135,11 +157,15 @@ export class DocumentProcessor {
 
       await collectionObj.deleteDocuments(ids);
 
+      console.log(
+        `[DocumentProcessor] Successfully deleted ${ids.length} documents`
+      );
       return createSuccessResponse({
         message: "Documents deleted successfully",
         deletedCount: ids.length,
       });
     } catch (error) {
+      console.error("[DocumentProcessor] Delete documents failed:", error);
       return createInternalErrorResponse(
         "Failed to delete documents",
         error instanceof Error ? error.message : "Unknown error"

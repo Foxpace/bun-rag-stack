@@ -12,6 +12,7 @@ export class QueryProcessor {
   constructor(private vectorDB: VectorDB) {}
 
   async queryDocumentsInCollection(request: Request): Promise<Response> {
+    console.log("[QueryProcessor] Query documents request triggered");
     try {
       const body = await request.json();
       const validation = QueryRequestSchema.safeParse(body);
@@ -75,12 +76,16 @@ export class QueryProcessor {
         formattedResults.push(queryResult);
       }
 
+      console.log(
+        `[QueryProcessor] Query completed: ${totalResults} total results for ${queryTexts.length} queries`
+      );
       return createSuccessResponse({
         results: formattedResults,
         queryTexts,
         totalResults,
       });
     } catch (error) {
+      console.error("[QueryProcessor] Query documents failed:", error);
       return createInternalErrorResponse(
         "Failed to query documents",
         error instanceof Error ? error.message : "Unknown error"

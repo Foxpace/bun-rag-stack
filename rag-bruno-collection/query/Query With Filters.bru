@@ -5,16 +5,16 @@ meta {
 }
 
 post {
-  url: {{base_url}}/api/query
+  url: {{local}}/api/query
   body: json
   auth: none
 }
 
 body:json {
   {
-    "collection": "my_collection",
+    "collection": "testing",
     "queryTexts": ["python programming"],
-    "nResults": 10,
+    "nResults": 5,
     "where": {
       "filename": "README.md"
     }

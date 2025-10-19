@@ -39,7 +39,18 @@ export class ChromaDB extends VectorDB {
     return { heartbeat: heartbeat };
   }
 
-  override reset(): Promise<void> {
-    return this.db.reset();
+  override async reset(): Promise<void> {
+    try {
+      return await this.db.reset();
+    } catch (error) {
+      // Handle 403 Forbidden errors gracefully
+      if (error instanceof Error && error.message.includes("permission")) {
+        throw new Error(
+          "ChromaDB reset is disabled. This operation requires ChromaDB to be running in development mode without authentication restrictions. " +
+            "To enable reset, ensure your ChromaDB instance allows this operation or manually delete collections instead."
+        );
+      }
+      throw error;
+    }
   }
 }

@@ -6,10 +6,10 @@ export const createClientRoutes = (vectorDB: VectorDB) => {
 
   return {
     "/api/client/heartbeat": {
-      GET: clientHandler.heartbeat,
+      GET: clientHandler.heartbeat.bind(clientHandler),
     },
     "/api/client/reset": {
-      POST: clientHandler.reset,
+      POST: clientHandler.reset.bind(clientHandler),
     },
   };
 };

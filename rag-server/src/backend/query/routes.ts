@@ -6,7 +6,7 @@ export const createQueryRoutes = (vectorDB: VectorDB) => {
 
   return {
     "/api/query": {
-      POST: processor.queryDocumentsInCollection,
+      POST: processor.queryDocumentsInCollection.bind(processor),
     },
   };
 };

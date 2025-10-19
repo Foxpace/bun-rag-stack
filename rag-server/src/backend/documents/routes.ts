@@ -6,8 +6,8 @@ export const createDocumentRoutes = (vectorDB: VectorDB) => {
 
   return {
     "/api/document": {
-      POST: processor.addDocumentsToCollection,
-      DELETE: processor.deleteDocumentsFromCollection,
+      POST: processor.addDocumentsToCollection.bind(processor),
+      DELETE: processor.deleteDocumentsFromCollection.bind(processor),
     },
   };
 };

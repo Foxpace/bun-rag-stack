@@ -4,7 +4,7 @@ export enum SplitterType {
   recursiveSplitter = "recursiveSplitter",
   semantics = "semantics",
   lengthBased = "lengthBased",
-  textStructureBased = "textStructureBased",
+  smart = "smart",
 }
 
 export const DocumentProcessRequestSchema = z

@@ -7,7 +7,10 @@ import { createClientRoutes } from "./backend/client/routes";
 import { ChromaDB } from "./backend/vectorDB/chroma/chroma-db";
 import { ChromaClient } from "chromadb";
 
-const client = new ChromaClient();
+const client = new ChromaClient({
+  host: "localhost",
+  port: 8000,
+});
 const vectorDB = new ChromaDB(client);
 
 const documentRoutes = createDocumentRoutes(vectorDB);
