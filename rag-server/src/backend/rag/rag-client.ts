@@ -12,7 +12,7 @@ export class RAGClient {
     this.vectorDB = vectorDB;
   }
 
-  async getResponse(request: Request): Promise<Response> {
+  async processQuery(request: Request): Promise<Response> {
     const body = await request.json();
     const result = RAGRequestSchema.parse(body);
 

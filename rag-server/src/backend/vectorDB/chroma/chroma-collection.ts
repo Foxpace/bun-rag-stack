@@ -33,7 +33,7 @@ export class ChromaCollection extends VectorCollection {
   }
 
   override async getDocuments(ids: string[]): Promise<Document[] | null> {
-    let receivedResult = await this.collection.get({
+    const receivedResult = await this.collection.get({
       ids: ids,
     });
 
@@ -43,7 +43,7 @@ export class ChromaCollection extends VectorCollection {
 
     const documentResults: Document[] = [];
     for (let i = 0; i < receivedResult.ids.length; i++) {
-      let id = receivedResult.ids[i];
+      const id = receivedResult.ids[i];
       if (id === undefined) {
         continue;
       }
@@ -59,22 +59,11 @@ export class ChromaCollection extends VectorCollection {
   }
 
   override async query(params: QueryParams): Promise<QueryResults | null> {
-    const { queryTexts, nResults = 10, where, whereDocument } = params;
-
-    const queryParams: any = {
-      queryTexts,
-      nResults,
-    };
-
-    if (where) {
-      queryParams.where = where;
-    }
-
-    if (whereDocument) {
-      queryParams.whereDocument = whereDocument;
-    }
-
-    const result = await this.collection.query(queryParams);
+    const result = await this.collection.query({
+      queryTexts: params.queryTexts,
+      nResults: params.nResults,
+      where: params.where,
+    });
 
     if (!result || result.ids.length === 0) {
       return null;

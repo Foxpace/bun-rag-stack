@@ -1,0 +1,19 @@
+meta {
+  name: RAG Query Minimal
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{local}}/api/rag
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "query": "What is this about?",
+    "collection": "testing",
+    "model": "gemma3:1b"
+  }
+}

@@ -4,7 +4,6 @@ export interface QueryParams {
   queryTexts: string[];
   nResults?: number;
   where?: Record<string, any>;
-  whereDocument?: Record<string, any>;
 }
 
 export interface QueryResults {

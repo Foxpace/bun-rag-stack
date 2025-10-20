@@ -23,8 +23,7 @@ export class QueryProcessor {
         );
       }
 
-      const { collection, queryTexts, nResults, where, whereDocument } =
-        validation.data;
+      const { collection, queryTexts, nResults, where } = validation.data;
 
       const collectionObj = await this.vectorDB.getCollection(collection);
       if (!collectionObj) {
@@ -35,7 +34,6 @@ export class QueryProcessor {
         queryTexts,
         nResults,
         where,
-        whereDocument,
       });
 
       if (!queryResults) {

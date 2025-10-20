@@ -6,7 +6,7 @@ export const createRAGRoutes = (vectorDB: VectorDB, aiClient: AIClient) => {
   const ragClient = new RAGClient(aiClient, vectorDB);
   return {
     "/api/rag": {
-      POST: ragClient.getResponse.bind(ragClient),
+      POST: ragClient.processQuery.bind(ragClient),
     },
   };
 };

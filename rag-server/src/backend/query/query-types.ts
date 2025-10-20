@@ -12,7 +12,6 @@ export const QueryRequestSchema = z.object({
     .optional()
     .default(10),
   where: z.record(z.string(), z.any()).optional(),
-  whereDocument: z.record(z.string(), z.any()).optional(),
 });
 
 export type QueryRequest = z.infer<typeof QueryRequestSchema>;

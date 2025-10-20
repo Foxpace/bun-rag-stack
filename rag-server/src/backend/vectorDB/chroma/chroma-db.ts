@@ -20,14 +20,14 @@ export class ChromaDB extends VectorDB {
   }
 
   override async addCollection(name: string): Promise<VectorCollection> {
-    let collection = await this.db.getOrCreateCollection({ name });
+    const collection = await this.db.getOrCreateCollection({ name });
     return new ChromaCollection(collection);
   }
   override deleteCollection(name: string): Promise<void> {
     return this.db.deleteCollection({ name });
   }
   override async getCollection(name: string): Promise<VectorCollection | null> {
-    let collection = await this.db.getCollection({ name });
+    const collection = await this.db.getCollection({ name });
     if (!collection) {
       return null;
     }
