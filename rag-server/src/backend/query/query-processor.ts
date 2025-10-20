@@ -1,12 +1,12 @@
 import type { VectorDB } from "../vectorDB/types/vector-db";
 import { QueryRequestSchema } from "./query-types";
-import type { QueryResponse, QueryResult } from "./query-types";
+import type { QueryResult } from "./query-types";
 import {
   createSuccessResponse,
   createBadRequestResponse,
   createInternalErrorResponse,
   createNotFoundResponse,
-} from "../common/responses";
+} from "../../common/responses";
 
 export class QueryProcessor {
   constructor(private vectorDB: VectorDB) {}

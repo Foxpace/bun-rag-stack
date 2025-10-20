@@ -5,7 +5,7 @@ import {
   createBadRequestResponse,
   createInternalErrorResponse,
   createNotFoundResponse,
-} from "../common/responses";
+} from "../../common/responses";
 
 export class CollectionHandler {
   constructor(private vectorDB: VectorDB) {}

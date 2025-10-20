@@ -2,7 +2,7 @@ import type { VectorDB } from "../vectorDB/types/vector-db";
 import {
   createSuccessResponse,
   createInternalErrorResponse,
-} from "../common/responses";
+} from "../../common/responses";
 
 export class ClientHandler {
   constructor(private vectorDB: VectorDB) {}

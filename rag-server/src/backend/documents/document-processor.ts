@@ -11,7 +11,7 @@ import {
   createBadRequestResponse,
   createInternalErrorResponse,
   createNotFoundResponse,
-} from "../common/responses";
+} from "../../common/responses";
 
 export class DocumentProcessor {
   constructor(private vectorDB: VectorDB) {}
