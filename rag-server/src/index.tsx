@@ -10,8 +10,8 @@ import { OllamaAIClient } from "./backend/rag/ai/ollama-client";
 import { ChromaClient } from "chromadb";
 
 const client = new ChromaClient({
-  host: "localhost",
-  port: 8000,
+  host: process.env.CHROMA_HOST || "localhost",
+  port: parseInt(process.env.CHROMA_PORT || "8000"),
 });
 const vectorDB = new ChromaDB(client);
 const aiClient = new OllamaAIClient();
@@ -23,6 +23,7 @@ const clientRoutes = createClientRoutes(vectorDB);
 const ragRoutes = createRAGRoutes(vectorDB, aiClient);
 
 const server = serve({
+  port: parseInt(process.env.PORT || "3000"),
   routes: {
     "/*": index,
     ...documentRoutes,
