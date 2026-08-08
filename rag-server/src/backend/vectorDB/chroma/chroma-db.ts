@@ -3,7 +3,9 @@ import { VectorCollection } from "../types/vector-collection";
 import { VectorDB } from "../types/vector-db";
 import { ChromaCollection } from "./chroma-collection";
 import type { HeartbeatResponse } from "@/backend/client/client-handler-types";
-import { HeartbeatResponseSchema } from "@/backend/client/client-handler-types";
+
+const isNotFoundError = (error: unknown): boolean =>
+  error instanceof Error && /not found|does not exist|404/i.test(error.message);
 
 export class ChromaDB extends VectorDB {
   constructor(private db: ChromaClient) {
@@ -15,7 +17,10 @@ export class ChromaDB extends VectorDB {
       await this.db.getCollection({ name });
       return true;
     } catch (error) {
-      return false;
+      if (isNotFoundError(error)) {
+        return false;
+      }
+      throw error;
     }
   }
 
@@ -27,11 +32,15 @@ export class ChromaDB extends VectorDB {
     return this.db.deleteCollection({ name });
   }
   override async getCollection(name: string): Promise<VectorCollection | null> {
-    const collection = await this.db.getCollection({ name });
-    if (!collection) {
-      return null;
+    try {
+      const collection = await this.db.getCollection({ name });
+      return new ChromaCollection(collection);
+    } catch (error) {
+      if (isNotFoundError(error)) {
+        return null;
+      }
+      throw error;
     }
-    return new ChromaCollection(collection);
   }
 
   override async heartbeat(): Promise<HeartbeatResponse> {

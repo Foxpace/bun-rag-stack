@@ -6,17 +6,16 @@
   "scripts": {
     "dev": "bun --hot src/index.tsx",
     "start": "NODE_ENV=production bun src/index.tsx",
-    "build": "bun run build.ts"
+    "build": "bun run build.ts",
+    "test": "bun test"
   },
   "dependencies": {
     "@chroma-core/default-embed": "^0.1.8",
-    "@google/genai": "^1.25.0",
     "@langchain/core": "^0.3.78",
     "@langchain/textsplitters": "^1.0.0",
     "bun-plugin-tailwind": "^0.1.2",
     "chromadb": "^3.0.17",
     "langchain": "^0.3.36",
-    "ollama": "^0.6.0",
     "react": "^19",
     "react-dom": "^19",
     "tailwindcss": "^4.1.11",

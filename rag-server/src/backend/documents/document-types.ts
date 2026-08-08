@@ -1,4 +1,7 @@
 import { z } from "zod";
+import type { Metadata } from "chromadb";
+
+const MetadataValueSchema = z.union([z.string(), z.number(), z.boolean(), z.null()]);
 
 export enum SplitterType {
   recursiveSplitter = "recursiveSplitter",
@@ -12,7 +15,7 @@ export const DocumentProcessRequestSchema = z
     collection: z.string().min(1, "Collection name is required"),
     documents: z.array(z.string()).min(1, "Documents array cannot be empty"),
     filenames: z.array(z.string()).min(1, "Filenames array cannot be empty"),
-    metadata: z.array(z.record(z.string(), z.any())),
+    metadata: z.array(z.record(z.string(), MetadataValueSchema)),
     splitterType: z.enum(SplitterType),
     overlap: z.number().min(0, "Overlap must be non-negative"),
     chunkSize: z.number().positive("Chunk size must be positive"),
@@ -24,6 +27,10 @@ export const DocumentProcessRequestSchema = z
   .refine((data) => data.metadata.length === data.documents.length, {
     message: "Metadata array must match documents array length",
     path: ["metadata"],
+  })
+  .refine((data) => data.overlap < data.chunkSize, {
+    message: "Overlap must be smaller than chunk size",
+    path: ["overlap"],
   });
 
 export const DocumentDeleteRequestSchema = z.object({
@@ -39,5 +46,5 @@ export type DocumentDeleteRequest = z.infer<typeof DocumentDeleteRequestSchema>;
 export interface Document {
   id: string;
   content: string;
-  metadata: Record<string, any>;
+  metadata: Metadata;
 }

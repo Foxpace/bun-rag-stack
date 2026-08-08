@@ -14,14 +14,9 @@ export class CollectionHandler {
     console.log("[CollectionHandler] Create collection request triggered");
     try {
       const body = await request.json();
-      console.log("[CollectionHandler] Request body:", body);
       const validation = CollectionRequestSchema.safeParse(body);
 
       if (!validation.success) {
-        console.log(
-          "[CollectionHandler] Validation errors:",
-          validation.error.issues
-        );
         return createBadRequestResponse(
           validation.error.issues.map((e) => e.message).join(", ")
         );
@@ -61,7 +56,7 @@ export class CollectionHandler {
         return createBadRequestResponse("Collection name is required");
       }
 
-      let exists = await this.vectorDB.collectionExists(collectionName);
+      const exists = await this.vectorDB.collectionExists(collectionName);
       if (!exists) {
         return createNotFoundResponse("Collection not found");
       }
@@ -84,7 +79,6 @@ export class CollectionHandler {
     console.log("[CollectionHandler] Delete collection request triggered");
     try {
       const body = await request.json();
-      console.log("[CollectionHandler] Request body:", body);
       const validation = CollectionRequestSchema.safeParse(body);
 
       if (!validation.success) {
@@ -94,6 +88,10 @@ export class CollectionHandler {
       }
 
       const { collectionName } = validation.data;
+
+      if (!(await this.vectorDB.collectionExists(collectionName))) {
+        return createNotFoundResponse("Collection not found");
+      }
 
       await this.vectorDB.deleteCollection(collectionName);
       console.log(

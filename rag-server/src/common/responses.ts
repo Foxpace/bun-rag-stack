@@ -1,10 +1,12 @@
-export const createSuccessResponse = (
-  data: any | null,
+const JSON_HEADERS = { "Content-Type": "application/json; charset=utf-8" };
+
+export const createSuccessResponse = <T>(
+  data: T,
   status: 200 | 201 = 200
 ): Response =>
   new Response(JSON.stringify({ success: true, data }), {
     status,
-    headers: { "Content-Type": "application/json" },
+    headers: JSON_HEADERS,
   });
 
 export const createErrorResponse = (
@@ -20,7 +22,7 @@ export const createErrorResponse = (
     }),
     {
       status,
-      headers: { "Content-Type": "application/json" },
+      headers: JSON_HEADERS,
     }
   );
 
@@ -41,6 +43,6 @@ export const createNotFoundResponse = (message: string): Response =>
     }),
     {
       status: 404,
-      headers: { "Content-Type": "application/json" },
+      headers: JSON_HEADERS,
     }
   );

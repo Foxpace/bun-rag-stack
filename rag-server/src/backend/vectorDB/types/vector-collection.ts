@@ -1,15 +1,16 @@
 import type { Document } from "../../documents/document-types";
+import type { Metadata, Where } from "chromadb";
 
 export interface QueryParams {
   queryTexts: string[];
   nResults?: number;
-  where?: Record<string, any>;
+  where?: Where;
 }
 
 export interface QueryResults {
   ids: (string | null)[][];
   documents: (string | null)[][];
-  metadatas: (Record<string, any> | null)[][];
+  metadatas: (Metadata | null)[][];
   distances?: (number | null)[][];
 }
 
