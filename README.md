@@ -1,6 +1,28 @@
-# Bun RAG Stack
+<p align="center">
+  <img src="docs/images/readme/icon.svg" width="132" alt="Bun RAG Stack icon">
+</p>
 
-A local Retrieval-Augmented Generation (RAG) stack built with Bun, ChromaDB, and an OpenAI-compatible model endpoint. It ingests Markdown files, splits them into searchable chunks, stores embeddings in Chroma, and answers questions from retrieved context.
+<h1 align="center">Bun RAG Stack</h1>
+
+<p align="center">
+  Ask questions about local Markdown files from a browser or a JSON API.
+</p>
+
+<p align="center">
+  <img alt="Bun 1.3+" src="https://img.shields.io/badge/Bun-1.3%2B-171923?logo=bun&amp;logoColor=white">
+  <img alt="Language TypeScript" src="https://img.shields.io/badge/Language-TypeScript-3178C6?logo=typescript&amp;logoColor=white">
+  <img alt="Storage ChromaDB" src="https://img.shields.io/badge/Storage-ChromaDB-9C4221">
+  <a href="LICENSE"><img alt="License MIT" src="https://img.shields.io/badge/License-MIT-228363"></a>
+</p>
+
+## The idea
+
+A folder of notes can be too large to send with every question. Index the Markdown once, retrieve the passages that match a question, and give those passages to a model as context. The same Bun server handles the browser and API requests.
+
+```text
+Markdown → chunks → ChromaDB
+Question → matching chunks → model → answer
+```
 
 ## Architecture
 
@@ -34,6 +56,9 @@ bun install
 bun run dev
 ```
 
+> [!WARNING]
+> Each ingestion run recreates the `testing` collection. Use a disposable collection for this walkthrough.
+
 In a second terminal, add Markdown files beneath `rag-preprocessing/data`, then ingest them:
 
 ```bash
@@ -42,7 +67,7 @@ bun install
 bun run index.ts
 ```
 
-The server is available at `http://localhost:3000`. The preprocessing script recreates the `testing` collection each time it runs.
+The server is available at `http://localhost:3000`.
 
 ## Configuration
 
